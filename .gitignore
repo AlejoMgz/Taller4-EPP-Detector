@@ -1,0 +1,70 @@
+# ---------------------------------------------------------------------------
+# Entornos virtuales
+# ---------------------------------------------------------------------------
+.venv/
+venv/
+env/
+ENV/
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# ---------------------------------------------------------------------------
+# Variables de entorno y secretos (nunca subir credenciales)
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# ---------------------------------------------------------------------------
+# Modelos: los pesos NO se versionan (28 MB). Se descargan con
+# backend/scripts/download_model.py
+# ---------------------------------------------------------------------------
+backend/models/*.pt
+backend/models/*.onnx
+backend/models/*.engine
+backend/models/.cache/
+
+# Caché de Hugging Face / descargas del modelo
+.cache/huggingface/
+backend/.cache/
+
+# ---------------------------------------------------------------------------
+# Django
+# ---------------------------------------------------------------------------
+*.sqlite3
+db.sqlite3
+frontend/db.sqlite3
+frontend/staticfiles/
+media/
+
+# ---------------------------------------------------------------------------
+# Resultados de inferencia y artefactos locales
+# ---------------------------------------------------------------------------
+backend/runs/
+*.log
+
+# ---------------------------------------------------------------------------
+# Sistema operativo / editores
+# ---------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json

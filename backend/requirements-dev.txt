@@ -1,0 +1,8 @@
+-r requirements.txt
+
+# Herramientas de desarrollo y pruebas
+pytest==9.2.0
+httpx==0.29.0
+
+# Medición de memoria en backend/scripts/validate_model.py
+psutil==7.2.2

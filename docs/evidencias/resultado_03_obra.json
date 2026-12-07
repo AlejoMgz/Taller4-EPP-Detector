@@ -1,0 +1,763 @@
+{
+  "compliant": false,
+  "status": "non_compliant",
+  "missing": [
+    "helmet",
+    "vest"
+  ],
+  "detections": [
+    {
+      "label": "person",
+      "raw_label": "Worker",
+      "bbox": [
+        615,
+        121,
+        826,
+        671
+      ],
+      "confidence": 0.8868,
+      "person_id": null,
+      "color": "yellow"
+    },
+    {
+      "label": "person",
+      "raw_label": "Worker",
+      "bbox": [
+        289,
+        137,
+        438,
+        617
+      ],
+      "confidence": 0.8737,
+      "person_id": null,
+      "color": "yellow"
+    },
+    {
+      "label": "person",
+      "raw_label": "Worker",
+      "bbox": [
+        0,
+        128,
+        196,
+        843
+      ],
+      "confidence": 0.8735,
+      "person_id": null,
+      "color": "yellow"
+    },
+    {
+      "label": "no_vest",
+      "raw_label": "No-Vest",
+      "bbox": [
+        148,
+        254,
+        282,
+        420
+      ],
+      "confidence": 0.8315,
+      "person_id": 6,
+      "color": "red"
+    },
+    {
+      "label": "person",
+      "raw_label": "Worker",
+      "bbox": [
+        409,
+        139,
+        591,
+        669
+      ],
+      "confidence": 0.8243,
+      "person_id": null,
+      "color": "yellow"
+    },
+    {
+      "label": "vest",
+      "raw_label": "Vest",
+      "bbox": [
+        660,
+        230,
+        802,
+        397
+      ],
+      "confidence": 0.8198,
+      "person_id": 1,
+      "color": "green"
+    },
+    {
+      "label": "person",
+      "raw_label": "Worker",
+      "bbox": [
+        1051,
+        109,
+        1215,
+        669
+      ],
+      "confidence": 0.8148,
+      "person_id": null,
+      "color": "yellow"
+    },
+    {
+      "label": "no_vest",
+      "raw_label": "No-Vest",
+      "bbox": [
+        0,
+        250,
+        163,
+        450
+      ],
+      "confidence": 0.8005,
+      "person_id": 3,
+      "color": "red"
+    },
+    {
+      "label": "no_helmet",
+      "raw_label": "No-Helmet",
+      "bbox": [
+        67,
+        130,
+        163,
+        181
+      ],
+      "confidence": 0.7966,
+      "person_id": 3,
+      "color": "red"
+    },
+    {
+      "label": "helmet",
+      "raw_label": "Hard_hat",
+      "bbox": [
+        455,
+        143,
+        540,
+        222
+      ],
+      "confidence": 0.7951,
+      "person_id": 4,
+      "color": "green"
+    },
+    {
+      "label": "no_vest",
+      "raw_label": "No-Vest",
+      "bbox": [
+        444,
+        239,
+        582,
+        409
+      ],
+      "confidence": 0.7834,
+      "person_id": 4,
+      "color": "red"
+    },
+    {
+      "label": "no_gloves",
+      "raw_label": "No-Glove",
+      "bbox": [
+        65,
+        426,
+        124,
+        493
+      ],
+      "confidence": 0.7756,
+      "person_id": 3,
+      "color": "red"
+    },
+    {
+      "label": "no_gloves",
+      "raw_label": "No-Glove",
+      "bbox": [
+        538,
+        415,
+        580,
+        481
+      ],
+      "confidence": 0.7288,
+      "person_id": 4,
+      "color": "red"
+    },
+    {
+      "label": "shoes",
+      "raw_label": "Boots",
+      "bbox": [
+        1032,
+        604,
+        1101,
+        655
+      ],
+      "confidence": 0.7056,
+      "person_id": 5,
+      "color": "green"
+    },
+    {
+      "label": "person",
+      "raw_label": "Worker",
+      "bbox": [
+        148,
+        140,
+        292,
+        843
+      ],
+      "confidence": 0.6894,
+      "person_id": null,
+      "color": "yellow"
+    },
+    {
+      "label": "no_vest",
+      "raw_label": "No-Vest",
+      "bbox": [
+        309,
+        225,
+        443,
+        378
+      ],
+      "confidence": 0.6868,
+      "person_id": 2,
+      "color": "red"
+    },
+    {
+      "label": "vest",
+      "raw_label": "Vest",
+      "bbox": [
+        1087,
+        235,
+        1196,
+        407
+      ],
+      "confidence": 0.6829,
+      "person_id": 5,
+      "color": "green"
+    },
+    {
+      "label": "shoes",
+      "raw_label": "Boots",
+      "bbox": [
+        613,
+        614,
+        693,
+        664
+      ],
+      "confidence": 0.6721,
+      "person_id": 1,
+      "color": "green"
+    },
+    {
+      "label": "shoes",
+      "raw_label": "Boots",
+      "bbox": [
+        729,
+        619,
+        772,
+        667
+      ],
+      "confidence": 0.6621,
+      "person_id": 1,
+      "color": "green"
+    },
+    {
+      "label": "shoes",
+      "raw_label": "Boots",
+      "bbox": [
+        382,
+        605,
+        473,
+        654
+      ],
+      "confidence": 0.6619,
+      "person_id": 2,
+      "color": "green"
+    },
+    {
+      "label": "helmet",
+      "raw_label": "Hard_hat",
+      "bbox": [
+        1220,
+        101,
+        1279,
+        154
+      ],
+      "confidence": 0.6521,
+      "person_id": 7,
+      "color": "green"
+    },
+    {
+      "label": "no_gloves",
+      "raw_label": "No-Glove",
+      "bbox": [
+        419,
+        405,
+        452,
+        458
+      ],
+      "confidence": 0.6498,
+      "person_id": 2,
+      "color": "red"
+    },
+    {
+      "label": "helmet",
+      "raw_label": "Hard_hat",
+      "bbox": [
+        697,
+        130,
+        785,
+        178
+      ],
+      "confidence": 0.6417,
+      "person_id": 1,
+      "color": "green"
+    },
+    {
+      "label": "no_goggles",
+      "raw_label": "No-Glass",
+      "bbox": [
+        209,
+        189,
+        246,
+        211
+      ],
+      "confidence": 0.6338,
+      "person_id": 6,
+      "color": "red"
+    },
+    {
+      "label": "person",
+      "raw_label": "Worker",
+      "bbox": [
+        1202,
+        81,
+        1280,
+        788
+      ],
+      "confidence": 0.6021,
+      "person_id": null,
+      "color": "yellow"
+    },
+    {
+      "label": "helmet",
+      "raw_label": "Hard_hat",
+      "bbox": [
+        1119,
+        120,
+        1207,
+        173
+      ],
+      "confidence": 0.6013,
+      "person_id": 5,
+      "color": "green"
+    },
+    {
+      "label": "shoes",
+      "raw_label": "Boots",
+      "bbox": [
+        483,
+        622,
+        539,
+        666
+      ],
+      "confidence": 0.5849,
+      "person_id": 4,
+      "color": "green"
+    },
+    {
+      "label": "no_mask",
+      "raw_label": "No-Mask",
+      "bbox": [
+        349,
+        205,
+        386,
+        228
+      ],
+      "confidence": 0.579,
+      "person_id": 2,
+      "color": "red"
+    },
+    {
+      "label": "no_helmet",
+      "raw_label": "No-Helmet",
+      "bbox": [
+        174,
+        146,
+        250,
+        191
+      ],
+      "confidence": 0.5765,
+      "person_id": 6,
+      "color": "red"
+    },
+    {
+      "label": "no_helmet",
+      "raw_label": "No-Helmet",
+      "bbox": [
+        333,
+        138,
+        409,
+        189
+      ],
+      "confidence": 0.5665,
+      "person_id": 2,
+      "color": "red"
+    },
+    {
+      "label": "no_shoes",
+      "raw_label": "No-Boots",
+      "bbox": [
+        89,
+        775,
+        210,
+        852
+      ],
+      "confidence": 0.5447,
+      "person_id": 6,
+      "color": "red"
+    },
+    {
+      "label": "no_gloves",
+      "raw_label": "No-Glove",
+      "bbox": [
+        227,
+        394,
+        272,
+        443
+      ],
+      "confidence": 0.5213,
+      "person_id": 6,
+      "color": "red"
+    },
+    {
+      "label": "no_ear_protection",
+      "raw_label": "No-Ear-Protection",
+      "bbox": [
+        747,
+        180,
+        767,
+        208
+      ],
+      "confidence": 0.5082,
+      "person_id": 1,
+      "color": "red"
+    },
+    {
+      "label": "shoes",
+      "raw_label": "Boots",
+      "bbox": [
+        1151,
+        695,
+        1253,
+        757
+      ],
+      "confidence": 0.5021,
+      "person_id": 7,
+      "color": "yellow"
+    },
+    {
+      "label": "no_ear_protection",
+      "raw_label": "No-Ear-Protection",
+      "bbox": [
+        1149,
+        175,
+        1176,
+        209
+      ],
+      "confidence": 0.4774,
+      "person_id": 5,
+      "color": "red"
+    },
+    {
+      "label": "vest",
+      "raw_label": "Vest",
+      "bbox": [
+        1210,
+        213,
+        1280,
+        499
+      ],
+      "confidence": 0.4767,
+      "person_id": 7,
+      "color": "yellow"
+    },
+    {
+      "label": "shoes",
+      "raw_label": "Boots",
+      "bbox": [
+        1115,
+        625,
+        1167,
+        669
+      ],
+      "confidence": 0.4685,
+      "person_id": 5,
+      "color": "yellow"
+    },
+    {
+      "label": "no_mask",
+      "raw_label": "No-Mask",
+      "bbox": [
+        484,
+        232,
+        518,
+        255
+      ],
+      "confidence": 0.4616,
+      "person_id": 4,
+      "color": "red"
+    },
+    {
+      "label": "no_ear_protection",
+      "raw_label": "No-Ear-Protection",
+      "bbox": [
+        179,
+        188,
+        201,
+        220
+      ],
+      "confidence": 0.4464,
+      "person_id": 6,
+      "color": "red"
+    },
+    {
+      "label": "no_shoes",
+      "raw_label": "No-Boots",
+      "bbox": [
+        144,
+        715,
+        216,
+        796
+      ],
+      "confidence": 0.4359,
+      "person_id": 6,
+      "color": "red"
+    },
+    {
+      "label": "no_goggles",
+      "raw_label": "No-Glass",
+      "bbox": [
+        345,
+        189,
+        385,
+        206
+      ],
+      "confidence": 0.4265,
+      "person_id": 2,
+      "color": "red"
+    },
+    {
+      "label": "no_mask",
+      "raw_label": "No-Mask",
+      "bbox": [
+        128,
+        206,
+        163,
+        243
+      ],
+      "confidence": 0.4212,
+      "person_id": 6,
+      "color": "red"
+    },
+    {
+      "label": "no_goggles",
+      "raw_label": "No-Glass",
+      "bbox": [
+        124,
+        185,
+        163,
+        206
+      ],
+      "confidence": 0.4126,
+      "person_id": 6,
+      "color": "red"
+    },
+    {
+      "label": "no_goggles",
+      "raw_label": "No-Glass",
+      "bbox": [
+        700,
+        177,
+        741,
+        197
+      ],
+      "confidence": 0.412,
+      "person_id": 1,
+      "color": "red"
+    },
+    {
+      "label": "no_mask",
+      "raw_label": "No-Mask",
+      "bbox": [
+        703,
+        197,
+        743,
+        224
+      ],
+      "confidence": 0.4033,
+      "person_id": 1,
+      "color": "red"
+    },
+    {
+      "label": "no_mask",
+      "raw_label": "No-Mask",
+      "bbox": [
+        1114,
+        192,
+        1143,
+        222
+      ],
+      "confidence": 0.3865,
+      "person_id": 5,
+      "color": "red"
+    },
+    {
+      "label": "no_mask",
+      "raw_label": "No-Mask",
+      "bbox": [
+        216,
+        216,
+        242,
+        242
+      ],
+      "confidence": 0.3772,
+      "person_id": 6,
+      "color": "red"
+    },
+    {
+      "label": "no_ear_protection",
+      "raw_label": "No-Ear-Protection",
+      "bbox": [
+        81,
+        188,
+        107,
+        229
+      ],
+      "confidence": 0.3533,
+      "person_id": 3,
+      "color": "red"
+    }
+  ],
+  "persons": [
+    {
+      "person_id": 1,
+      "bbox": [
+        615,
+        121,
+        826,
+        671
+      ],
+      "confidence": 0.8868,
+      "missing": [],
+      "status": "compliant",
+      "color": "green",
+      "helmet_confidence": 0.6417,
+      "vest_confidence": 0.8198
+    },
+    {
+      "person_id": 2,
+      "bbox": [
+        289,
+        137,
+        438,
+        617
+      ],
+      "confidence": 0.8737,
+      "missing": [
+        "helmet",
+        "vest"
+      ],
+      "status": "non_compliant",
+      "color": "red",
+      "helmet_confidence": null,
+      "vest_confidence": null
+    },
+    {
+      "person_id": 3,
+      "bbox": [
+        0,
+        128,
+        196,
+        843
+      ],
+      "confidence": 0.8735,
+      "missing": [
+        "helmet",
+        "vest"
+      ],
+      "status": "non_compliant",
+      "color": "red",
+      "helmet_confidence": null,
+      "vest_confidence": null
+    },
+    {
+      "person_id": 4,
+      "bbox": [
+        409,
+        139,
+        591,
+        669
+      ],
+      "confidence": 0.8243,
+      "missing": [
+        "vest"
+      ],
+      "status": "non_compliant",
+      "color": "red",
+      "helmet_confidence": 0.7951,
+      "vest_confidence": null
+    },
+    {
+      "person_id": 5,
+      "bbox": [
+        1051,
+        109,
+        1215,
+        669
+      ],
+      "confidence": 0.8148,
+      "missing": [],
+      "status": "compliant",
+      "color": "green",
+      "helmet_confidence": 0.6013,
+      "vest_confidence": 0.6829
+    },
+    {
+      "person_id": 6,
+      "bbox": [
+        148,
+        140,
+        292,
+        843
+      ],
+      "confidence": 0.6894,
+      "missing": [
+        "helmet",
+        "vest"
+      ],
+      "status": "non_compliant",
+      "color": "red",
+      "helmet_confidence": null,
+      "vest_confidence": null
+    },
+    {
+      "person_id": 7,
+      "bbox": [
+        1202,
+        81,
+        1280,
+        788
+      ],
+      "confidence": 0.6021,
+      "missing": [],
+      "status": "uncertain",
+      "color": "yellow",
+      "helmet_confidence": 0.6521,
+      "vest_confidence": 0.4767
+    }
+  ],
+  "message": "No se detectaron el casco ni el chaleco reflectivo.",
+  "processed_at": "2026-12-07T13:26:22Z",
+  "image": {
+    "width": 1280,
+    "height": 853
+  },
+  "model": {
+    "name": "killuminati1/construction-ppe-yolov8",
+    "device": "cpu",
+    "inference_ms": 448
+  }
+}

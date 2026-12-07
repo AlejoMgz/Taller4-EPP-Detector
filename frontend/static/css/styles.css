@@ -1,0 +1,36 @@
+/* ---------------------------------------------------------------------------
+   Estilos base del frontend (Etapa 1).
+   Farid puede ampliarlos en la rama feature/epp-frontend.
+--------------------------------------------------------------------------- */
+
+:root {
+  --epp-ink: #12202f;
+  --epp-accent: #f59e0b;
+}
+
+body {
+  color: var(--epp-ink);
+}
+
+.hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #334155 100%);
+  color: #f8fafc;
+  box-shadow: 0 1rem 2rem rgba(15, 23, 42, 0.18);
+}
+
+.hero .lead {
+  color: #e2e8f0;
+}
+
+.card {
+  border-radius: 1rem;
+}
+
+code {
+  color: #0f766e;
+}
+
+.badge.text-bg-warning {
+  background-color: var(--epp-accent) !important;
+  color: #1f2937 !important;
+}

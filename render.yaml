@@ -1,0 +1,72 @@
+# Blueprint de Render para el monorepo.
+# Crea ambos servicios desde el panel: New > Blueprint > selecciona el repo.
+# Después de crear los servicios, completa los valores marcados con sync: false.
+
+services:
+  # ---------------------------------------------------------------------------
+  # Backend FastAPI + YOLOv8 (Docker)
+  # ---------------------------------------------------------------------------
+  - type: web
+    name: epp-detector-api
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      # Dominio del frontend desplegado, p. ej. https://epp-detector-web.onrender.com
+      - key: CORS_ORIGINS
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: MODEL_CONFIDENCE
+        value: "0.35"
+      - key: MODEL_UNCERTAIN_CONFIDENCE
+        value: "0.55"
+      - key: MODEL_IOU
+        value: "0.45"
+      - key: MODEL_IMG_SIZE
+        value: "640"
+      - key: MODEL_DEVICE
+        value: cpu
+      - key: MAX_UPLOAD_MB
+        value: "5"
+      - key: MAX_IMAGE_SIDE
+        value: "1920"
+
+  # ---------------------------------------------------------------------------
+  # Frontend Django (Python)
+  # ---------------------------------------------------------------------------
+  - type: web
+    name: epp-detector-web
+    runtime: python
+    plan: free
+    region: oregon
+    rootDir: frontend
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 60
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      # Dominio público que asigna Render al frontend (sin https://)
+      - key: DJANGO_ALLOWED_HOSTS
+        sync: false
+      - key: DJANGO_CSRF_TRUSTED_ORIGINS
+        sync: false
+      # URL pública del backend, p. ej. https://epp-detector-api.onrender.com
+      - key: EPP_API_URL
+        sync: false
+      - key: EPP_API_TIMEOUT_MS
+        value: "20000"

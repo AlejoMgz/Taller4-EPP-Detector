@@ -1,0 +1,130 @@
+{
+  "compliant": false,
+  "status": "non_compliant",
+  "missing": [
+    "vest"
+  ],
+  "detections": [
+    {
+      "label": "no_vest",
+      "raw_label": "No-Vest",
+      "bbox": [
+        165,
+        411,
+        1004,
+        849
+      ],
+      "confidence": 0.9418,
+      "person_id": 1,
+      "color": "red"
+    },
+    {
+      "label": "no_goggles",
+      "raw_label": "No-Glass",
+      "bbox": [
+        685,
+        224,
+        870,
+        296
+      ],
+      "confidence": 0.8959,
+      "person_id": 1,
+      "color": "red"
+    },
+    {
+      "label": "person",
+      "raw_label": "Worker",
+      "bbox": [
+        103,
+        17,
+        1099,
+        847
+      ],
+      "confidence": 0.8765,
+      "person_id": null,
+      "color": "yellow"
+    },
+    {
+      "label": "no_ear_protection",
+      "raw_label": "No-Ear-Protection",
+      "bbox": [
+        614,
+        229,
+        682,
+        339
+      ],
+      "confidence": 0.7597,
+      "person_id": 1,
+      "color": "red"
+    },
+    {
+      "label": "helmet",
+      "raw_label": "Hard_hat",
+      "bbox": [
+        602,
+        33,
+        960,
+        255
+      ],
+      "confidence": 0.7581,
+      "person_id": 1,
+      "color": "green"
+    },
+    {
+      "label": "no_ear_protection",
+      "raw_label": "No-Ear-Protection",
+      "bbox": [
+        872,
+        249,
+        913,
+        338
+      ],
+      "confidence": 0.6424,
+      "person_id": 1,
+      "color": "red"
+    },
+    {
+      "label": "no_mask",
+      "raw_label": "No-Mask",
+      "bbox": [
+        697,
+        316,
+        849,
+        414
+      ],
+      "confidence": 0.6208,
+      "person_id": 1,
+      "color": "red"
+    }
+  ],
+  "persons": [
+    {
+      "person_id": 1,
+      "bbox": [
+        103,
+        17,
+        1099,
+        847
+      ],
+      "confidence": 0.8765,
+      "missing": [
+        "vest"
+      ],
+      "status": "non_compliant",
+      "color": "red",
+      "helmet_confidence": 0.7581,
+      "vest_confidence": null
+    }
+  ],
+  "message": "No se detectó el chaleco reflectivo.",
+  "processed_at": "2026-12-07T13:26:21Z",
+  "image": {
+    "width": 1280,
+    "height": 853
+  },
+  "model": {
+    "name": "killuminati1/construction-ppe-yolov8",
+    "device": "cpu",
+    "inference_ms": 4385
+  }
+}

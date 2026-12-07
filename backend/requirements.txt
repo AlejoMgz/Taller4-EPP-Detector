@@ -1,0 +1,22 @@
+# Dependencias del backend (Python 3.11)
+# Instalación local en Windows:
+#   py -3.11 -m venv .venv
+#   .\.venv\Scripts\activate
+#   pip install -r backend/requirements-dev.txt
+#
+# En Linux/Render, instala primero PyTorch CPU:
+#   pip install --index-url https://download.pytorch.org/whl/cpu torch torchvision
+#   pip install -r backend/requirements.txt
+
+fastapi==0.165.2
+uvicorn[standard]==0.55.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+python-multipart==0.0.34
+pillow==13.0.0
+numpy==2.4.6
+opencv-python==5.1.0.95
+
+# Detección de objetos (arrastra torch y torchvision)
+ultralytics==8.4.230
+huggingface_hub==2.6.0

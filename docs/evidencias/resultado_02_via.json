@@ -1,0 +1,100 @@
+{
+  "compliant": true,
+  "status": "compliant",
+  "missing": [],
+  "detections": [
+    {
+      "label": "person",
+      "raw_label": "Worker",
+      "bbox": [
+        549,
+        132,
+        861,
+        815
+      ],
+      "confidence": 0.9004,
+      "person_id": null,
+      "color": "yellow"
+    },
+    {
+      "label": "vest",
+      "raw_label": "Vest",
+      "bbox": [
+        572,
+        261,
+        737,
+        484
+      ],
+      "confidence": 0.7742,
+      "person_id": 1,
+      "color": "green"
+    },
+    {
+      "label": "helmet",
+      "raw_label": "Hard_hat",
+      "bbox": [
+        648,
+        142,
+        758,
+        220
+      ],
+      "confidence": 0.6948,
+      "person_id": 1,
+      "color": "green"
+    },
+    {
+      "label": "shoes",
+      "raw_label": "Boots",
+      "bbox": [
+        683,
+        740,
+        833,
+        805
+      ],
+      "confidence": 0.6742,
+      "person_id": 1,
+      "color": "green"
+    },
+    {
+      "label": "no_ear_protection",
+      "raw_label": "No-Ear-Protection",
+      "bbox": [
+        662,
+        208,
+        690,
+        248
+      ],
+      "confidence": 0.4473,
+      "person_id": 1,
+      "color": "red"
+    }
+  ],
+  "persons": [
+    {
+      "person_id": 1,
+      "bbox": [
+        549,
+        132,
+        861,
+        815
+      ],
+      "confidence": 0.9004,
+      "missing": [],
+      "status": "compliant",
+      "color": "green",
+      "helmet_confidence": 0.6948,
+      "vest_confidence": 0.7742
+    }
+  ],
+  "message": "La persona detectada cuenta con casco y chaleco reflectivo.",
+  "processed_at": "2026-12-07T13:26:21Z",
+  "image": {
+    "width": 1280,
+    "height": 897
+  },
+  "model": {
+    "name": "killuminati1/construction-ppe-yolov8",
+    "device": "cpu",
+    "inference_ms": 281
+  }
+}

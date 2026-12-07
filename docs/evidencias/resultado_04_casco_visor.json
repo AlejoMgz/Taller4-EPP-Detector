@@ -1,0 +1,117 @@
+{
+  "compliant": false,
+  "status": "non_compliant",
+  "missing": [
+    "vest"
+  ],
+  "detections": [
+    {
+      "label": "person",
+      "raw_label": "Worker",
+      "bbox": [
+        423,
+        313,
+        625,
+        599
+      ],
+      "confidence": 0.8773,
+      "person_id": null,
+      "color": "yellow"
+    },
+    {
+      "label": "gloves",
+      "raw_label": "Glove",
+      "bbox": [
+        552,
+        507,
+        597,
+        556
+      ],
+      "confidence": 0.7914,
+      "person_id": 1,
+      "color": "green"
+    },
+    {
+      "label": "helmet",
+      "raw_label": "Hard_hat",
+      "bbox": [
+        473,
+        321,
+        554,
+        366
+      ],
+      "confidence": 0.6865,
+      "person_id": 1,
+      "color": "green"
+    },
+    {
+      "label": "gloves",
+      "raw_label": "Glove",
+      "bbox": [
+        424,
+        452,
+        467,
+        489
+      ],
+      "confidence": 0.6687,
+      "person_id": 1,
+      "color": "green"
+    },
+    {
+      "label": "no_goggles",
+      "raw_label": "No-Glass",
+      "bbox": [
+        485,
+        366,
+        531,
+        386
+      ],
+      "confidence": 0.4343,
+      "person_id": 1,
+      "color": "red"
+    },
+    {
+      "label": "no_mask",
+      "raw_label": "No-Mask",
+      "bbox": [
+        492,
+        389,
+        526,
+        413
+      ],
+      "confidence": 0.4037,
+      "person_id": 1,
+      "color": "red"
+    }
+  ],
+  "persons": [
+    {
+      "person_id": 1,
+      "bbox": [
+        423,
+        313,
+        625,
+        599
+      ],
+      "confidence": 0.8773,
+      "missing": [
+        "vest"
+      ],
+      "status": "non_compliant",
+      "color": "red",
+      "helmet_confidence": 0.6865,
+      "vest_confidence": null
+    }
+  ],
+  "message": "No se detectó el chaleco reflectivo.",
+  "processed_at": "2026-12-07T13:26:22Z",
+  "image": {
+    "width": 1280,
+    "height": 853
+  },
+  "model": {
+    "name": "killuminati1/construction-ppe-yolov8",
+    "device": "cpu",
+    "inference_ms": 347
+  }
+}

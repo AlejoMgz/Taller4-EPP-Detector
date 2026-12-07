@@ -1,0 +1,9 @@
+# Conveniencia: instala backend y frontend en un único entorno.
+# Para desarrollo diario se recomienda usar entornos separados
+# (ver README.md, sección "Instalación local").
+#
+# En Linux/Render instala PyTorch CPU antes de este archivo:
+#   pip install --index-url https://download.pytorch.org/whl/cpu torch torchvision
+
+-r backend/requirements.txt
+-r frontend/requirements.txt
