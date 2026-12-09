@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# Backend FastAPI con YOLOv8 en CPU para Render (o cualquier host Docker).
+# Backend FastAPI con YOLOv8 en CPU para cualquier host Docker con >= 1 GB de RAM.
 FROM python:3.11-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -30,5 +30,5 @@ RUN python scripts/download_model.py
 
 EXPOSE 8000
 
-# Render inyecta $PORT. En local se usa 8000 por defecto.
+# El host inyecta $PORT. En local se usa 8000 por defecto.
 CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]

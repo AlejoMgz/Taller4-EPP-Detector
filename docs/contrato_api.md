@@ -41,10 +41,10 @@ debe permitir el origen exacto del frontend.
 CORS_ORIGINS=http://localhost:8001,http://127.0.0.1:8001
 ```
 
-**Producción** (Render):
+**Producción** (el host que se elija para el frontend):
 
 ```env
-CORS_ORIGINS=https://<dominio-del-frontend>.onrender.com
+CORS_ORIGINS=https://<dominio-del-frontend>
 ```
 
 Reglas:

@@ -1,48 +1,14 @@
-# Blueprint de Render para el monorepo.
-# Crea ambos servicios desde el panel: New > Blueprint > selecciona el repo.
-# Después de crear los servicios, completa los valores marcados con sync: false.
+# Blueprint de Render para el frontend Django.
+#
+# El backend FastAPI + YOLOv8 NO se define aquí: Render Free ofrece 512 MB y
+# PyTorch + el modelo necesitan al menos 1 GB. Para el backend usa Modal
+# (modal_app.py), Oracle Cloud Always Free o un túnel Cloudflare.
+# Ver docs/despliegue.md.
+#
+# Uso: Render > New > Blueprint > selecciona el repo. Después completa las
+# variables marcadas con sync: false cuando tengas la URL del backend.
 
 services:
-  # ---------------------------------------------------------------------------
-  # Backend FastAPI + YOLOv8 (Docker)
-  # ---------------------------------------------------------------------------
-  - type: web
-    name: epp-detector-api
-    runtime: docker
-    plan: free
-    region: oregon
-    dockerfilePath: ./backend/Dockerfile
-    dockerContext: ./backend
-    healthCheckPath: /health
-    autoDeploy: true
-    envVars:
-      - key: ENVIRONMENT
-        value: production
-      - key: LOG_LEVEL
-        value: INFO
-      # Dominio del frontend desplegado, p. ej. https://epp-detector-web.onrender.com
-      - key: CORS_ORIGINS
-        sync: false
-      - key: FRONTEND_URL
-        sync: false
-      - key: MODEL_CONFIDENCE
-        value: "0.35"
-      - key: MODEL_UNCERTAIN_CONFIDENCE
-        value: "0.55"
-      - key: MODEL_IOU
-        value: "0.45"
-      - key: MODEL_IMG_SIZE
-        value: "640"
-      - key: MODEL_DEVICE
-        value: cpu
-      - key: MAX_UPLOAD_MB
-        value: "5"
-      - key: MAX_IMAGE_SIDE
-        value: "1920"
-
-  # ---------------------------------------------------------------------------
-  # Frontend Django (Python)
-  # ---------------------------------------------------------------------------
   - type: web
     name: epp-detector-web
     runtime: python
@@ -65,8 +31,9 @@ services:
         sync: false
       - key: DJANGO_CSRF_TRUSTED_ORIGINS
         sync: false
-      # URL pública del backend, p. ej. https://epp-detector-api.onrender.com
+      # URL pública del backend (Modal, Oracle o túnel), sin barra final
       - key: EPP_API_URL
         sync: false
+      # Margen para el arranque en frío de Modal
       - key: EPP_API_TIMEOUT_MS
-        value: "20000"
+        value: "45000"

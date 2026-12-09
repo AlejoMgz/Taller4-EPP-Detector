@@ -2,7 +2,7 @@
 
 **Rama:** `feature/epp-frontend`
 **Commit obligatorio:** `feat(ui-cam): interfaz grafica en django con captura de camara web y consumo de api`
-**Depende de:** backend de la Etapa 3 para probar de extremo a extremo.
+**Depende de:** backend ya implementado en `feature/epp-backend` (commits 2 y 3) para probar de extremo a extremo.
 **No modifiques** nada dentro de `backend/`. Si crees que falta un campo, se habla
 con el líder y se actualiza `docs/contrato_api.md`; no se inventa.
 
@@ -29,8 +29,21 @@ Si PowerShell bloquea la activación:
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 ```
 
-> El backend lo levanta Alejandro en `http://localhost:8000`.
-> Tú trabajas en `http://localhost:8001`.
+> El backend corre en `http://localhost:8000`; tú trabajas en
+> `http://localhost:8001`. Alejandro puede dejarlo levantado.
+>
+> Si necesitas levantarlo tú, hazlo desde la rama `feature/epp-backend` en un
+> clon aparte (la rama del frontend no contiene el código del backend):
+>
+> ```powershell
+> git clone --branch feature/epp-backend https://github.com/AlejoMgz/Taller4-EPP-Detector.git ..\epp-backend-api
+> cd ..\epp-backend-api\backend
+> py -3.11 -m venv .venv
+> .\.venv\Scripts\Activate.ps1
+> pip install -r requirements-dev.txt
+> python scripts\download_model.py
+> uvicorn app.main:app --port 8000
+> ```
 
 ---
 
