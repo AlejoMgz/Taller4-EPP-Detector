@@ -5,6 +5,12 @@
 **Regla de oro:** el líder es el único que fusiona Pull Requests. Nadie más hace
 merge ni push directo a `main`.
 
+> **Estado al 9 de diciembre de 2026:** los cuatro commits están integrados en
+> `main`. La integración local está verificada en
+> [`evidencias/integracion_frontend.md`](evidencias/integracion_frontend.md).
+> Faltan la prueba con cámara física y el despliegue. Este documento conserva
+> los pasos como guía; no repitas la Etapa 1.
+
 ---
 
 ## 1. Crear el repositorio y las ramas (Etapa 1, una sola vez)
@@ -50,7 +56,7 @@ main
 Orden obligatorio:
 
 1. **PR backend** (`feature/epp-backend` → `main`)
-   - Requiere que `/detect` y `/stats` pasen el contrato y las 8 pruebas.
+   - Requiere que `/detect` y `/stats` pasen el contrato y las 13 pruebas.
 2. **PR frontend** (`feature/epp-frontend` → `main`)
    - Requiere que la UI consuma la API real ya fusionada.
 
@@ -61,7 +67,7 @@ No fusionar el frontend antes del backend: la cámara no tendría a quién llama
 ## 3. Checklist de revisión del PR backend
 
 - [ ] Dos commits con los mensajes exactos.
-- [ ] `pytest -v` → `8 passed` (0 skipped).
+- [ ] `pytest -v` → `13 passed` (0 skipped con `best.pt`).
 - [ ] `/health`, `/health/ready`, `/detect`, `/stats` funcionan.
 - [ ] `bbox` son enteros dentro de `image.width/height`.
 - [ ] `color` ∈ `{green, red, yellow}`.
@@ -70,7 +76,9 @@ No fusionar el frontend antes del backend: la cámara no tendría a quién llama
 - [ ] CORS responde al origen del frontend y no a otros.
 - [ ] Swagger documenta ejemplos y errores.
 - [ ] Sin `best.pt`, `.env`, `__pycache__` en el diff.
-- [ ] No hay cambios fuera de `backend/`.
+- [ ] No hay cambios de código fuera de `backend/`. Los cambios de
+  documentación y despliegue (`README.md`, `docs/`, `render.yaml`,
+  `modal_app.py`) son parte del mismo commit y están justificados.
 
 ```powershell
 gh pr list
@@ -122,22 +130,30 @@ exactos; las ramas ya fusionadas pueden borrarse después de la verificación.
 
 ---
 
-## 6. Despliegue en Render (Etapa 5)
+## 6. Despliegue gratuito (Etapa 5)
 
 Pasos detallados en [`despliegue.md`](despliegue.md). Resumen:
 
-1. Panel de Render → **New → Blueprint** → autorizar el repo.
-2. Render lee `render.yaml` y crea `epp-detector-api` y `epp-detector-web`.
-3. Completar las variables marcadas `sync: false`:
-   - `CORS_ORIGINS` (backend) = URL del frontend.
+1. **Frontend:** Render Free (Web Service, root `frontend`, HTTPS). `render.yaml`
+   ya solo define este servicio porque 512 MB alcanzan para Django.
+2. **Backend:** elegir una de estas opciones:
+   - **Modal Starter** (`modal_app.py`): 30 USD/mes de crédito, URL pública y
+     escala a cero. Requiere método de pago para verificar, sin cobro dentro del
+     crédito.
+   - **Oracle Cloud Always Free:** VM permanente; requiere tarjeta para
+     verificar y administrar el servidor.
+   - **Cloudflare Quick Tunnel:** sin tarjeta ni cuenta, pero la URL es temporal
+     y depende de que el computador esté encendido.
+3. Completar las variables:
+   - `CORS_ORIGINS` (backend) = URL exacta del frontend.
    - `DJANGO_ALLOWED_HOSTS` (frontend) = host del frontend, sin `https://`.
-   - `DJANGO_CSRF_TRUSTED_ORIGINS` (frontend) = `https://...onrender.com`.
+   - `DJANGO_CSRF_TRUSTED_ORIGINS` (frontend) = `https://...`.
    - `EPP_API_URL` (frontend) = URL del backend.
 4. Verificar `/health`, `/health/ready`, `/docs` y la cámara en el frontend.
 
-> El plan **Free** de Render (512 MB) **no** alcanza para PyTorch + YOLO. Usar
-> plan **Starter** (2 GB) para el backend. Si no se puede pagar, documentar la
-> limitación y demostrar en local.
+> El plan **Free** de Render (512 MB) **no** alcanza para PyTorch + YOLO. No se
+> debe desplegar el backend ahí. Si no hay tarjeta ni servidor, la demostración
+> pública se hace con los dos túneles de Cloudflare y se documenta como temporal.
 
 ---
 

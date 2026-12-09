@@ -4,7 +4,7 @@
 #   .\.venv\Scripts\activate
 #   pip install -r backend/requirements-dev.txt
 #
-# En Linux/Render, instala primero PyTorch CPU:
+# En Linux o en un host Docker con >= 1 GB de RAM, instala primero PyTorch CPU:
 #   pip install --index-url https://download.pytorch.org/whl/cpu torch torchvision
 #   pip install -r backend/requirements.txt
 

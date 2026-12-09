@@ -3,11 +3,11 @@
 **Base local:** `http://localhost:8000`
 **Swagger:** <http://localhost:8000/docs> · **ReDoc:** <http://localhost:8000/redoc>
 
-> Los ejemplos de `POST /api/v1/epp/detect` y `GET /api/v1/epp/stats`
-> describen el comportamiento **esperado** de la Etapa 3. El ejemplo de
-> `detect` usa la estructura de un resultado **real** obtenido con
+> Los endpoints `POST /api/v1/epp/detect` y `GET /api/v1/epp/stats` están
+> **implementados** y probados con el modelo real. El ejemplo de `detect` usa
+> la estructura de un resultado **real** obtenido con
 > `backend/scripts/validate_model.py` (ver `docs/evidencias/`), no una
-> invención. Los endpoints de salud **sí** existen ya en la Etapa 1.
+> invención. Los endpoints de salud existen desde la Etapa 1.
 
 ---
 

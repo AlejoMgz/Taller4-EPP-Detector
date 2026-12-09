@@ -25,6 +25,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from app.api.routes import api_router
 from app.config import settings
 from app.models import EPPDetector
+from app.services.stats_store import StatsStore
 
 logging.basicConfig(
     level=getattr(logging, settings.log_level.upper(), logging.INFO),
@@ -37,6 +38,7 @@ logger = logging.getLogger("epp")
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     """Carga el modelo una sola vez y prepara los contadores de la sesión."""
     app.state.started_at = time.monotonic()
+    app.state.stats_store = StatsStore()
     app.state.epp_service = None
 
     logger.info(

@@ -1,9 +1,4 @@
-"""Pruebas del contrato de la API de EPP.
-
-Se activan automáticamente cuando se agregan los endpoints de la Etapa 3
-(commit 3). Mientras no existan, se marcan como omitidas: no se simula que
-hayan pasado.
-"""
+"""Pruebas del contrato de la API de EPP."""
 
 from __future__ import annotations
 
@@ -14,15 +9,14 @@ import pytest
 from fastapi.testclient import TestClient
 from PIL import Image
 
-from app.main import app
+from app.config import settings
 
-ROUTES = {getattr(route, "path", "") for route in app.routes}
 DETECT_PATH = "/api/v1/epp/detect"
 STATS_PATH = "/api/v1/epp/stats"
 
-pytestmark = pytest.mark.skipif(
-    DETECT_PATH not in ROUTES or STATS_PATH not in ROUTES,
-    reason="Endpoints /api/v1/epp/* pendientes (Etapa 3)",
+requires_model = pytest.mark.skipif(
+    not settings.model_file.is_file(),
+    reason="Pesos no descargados: ejecuta backend/scripts/download_model.py",
 )
 
 REQUIRED_DETECTION_KEYS = {"label", "bbox", "confidence", "color"}
@@ -48,9 +42,14 @@ def test_detect_rechaza_archivo_que_no_es_imagen(client: TestClient) -> None:
     )
 
     assert response.status_code in {400, 415, 422}
-    assert response.json()["detail"]["code"] in {"invalid_image", "validation_error"}
+    assert response.json()["detail"]["code"] in {
+        "invalid_image",
+        "unsupported_media_type",
+        "validation_error",
+    }
 
 
+@requires_model
 def test_detect_cumple_el_contrato(client: TestClient) -> None:
     response = client.post(
         DETECT_PATH,
@@ -77,6 +76,7 @@ def test_detect_cumple_el_contrato(client: TestClient) -> None:
         assert 0.0 <= float(detection["confidence"]) <= 1.0
 
 
+@requires_model
 def test_stats_cumple_el_contrato(client: TestClient) -> None:
     # Se hace al menos una verificación para que las estadísticas tengan datos.
     client.post(DETECT_PATH, files={"file": ("foto.png", _png_bytes(), "image/png")})

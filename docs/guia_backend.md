@@ -218,7 +218,8 @@ python -m pytest -v
 ```
 
 Los cuatro tests de `backend/tests/test_contract.py` dejan de omitirse cuando
-los endpoints existen. **Deben pasar todos** (8 pruebas en total).
+los endpoints existen. **Deben pasar todos** (13 pruebas en total con el modelo
+real; las que dependen de `best.pt` se omiten si el archivo no está).
 
 Prueba manual:
 
@@ -241,7 +242,7 @@ git push origin feature/epp-backend
 
 ## 3. Checklist antes del Pull Request
 
-- [ ] `python -m pytest -v` → 8 passed (0 skipped).
+- [ ] `python -m pytest -v` → 13 passed (0 skipped con `best.pt` presente).
 - [ ] `GET /health` responde `status=ok` con el modelo cargado.
 - [ ] `GET /health/ready` responde `200`.
 - [ ] `POST /api/v1/epp/detect` con una imagen real devuelve los campos del contrato.

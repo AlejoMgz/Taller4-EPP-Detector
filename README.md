@@ -9,8 +9,8 @@ artificial, si se detectan **casco de seguridad** y **chaleco reflectivo**.
 > inspección humana.
 
 - 🌐 **Repositorio:** <https://github.com/AlejoMgz/Taller4-EPP-Detector>
-- 🚀 **Backend desplegado:** pendiente de configurar en Render.
-- 🖥️ **Frontend desplegado:** pendiente de configurar en Render.
+- 🚀 **Backend desplegado:** pendiente de elegir un host gratuito con al menos 1 GB de RAM (ver [`docs/despliegue.md`](docs/despliegue.md)).
+- 🖥️ **Frontend desplegado:** pendiente de publicar; el commit 4 ya está en `feature/epp-frontend` (ver [`docs/despliegue.md`](docs/despliegue.md)).
 
 ---
 
@@ -35,7 +35,7 @@ de seguridad.
 4. Dibujar las detecciones sobre un `<canvas>` y mostrar el estado de cumplimiento.
 5. Llevar estadísticas básicas de la sesión (verificaciones, cumplimiento e infracciones).
 6. Documentar el contrato de API, el despliegue y el trabajo de cada integrante.
-7. Preparar el sistema para ejecutarse en local y desplegarse en Render.
+7. Preparar el sistema para ejecutarse en local y desplegarse en un host gratuito con al menos 1 GB de RAM.
 
 ## 4. Tecnologías
 
@@ -46,7 +46,7 @@ de seguridad.
 | Frontend | Django 5.2, HTML5, CSS3, Bootstrap 5, JavaScript |
 | Cámara | `navigator.mediaDevices.getUserMedia()` + `<canvas>` |
 | Pruebas | pytest, httpx, Django TestCase |
-| Despliegue | Render (backend Docker + frontend Python) |
+| Despliegue | Frontend en Render Free; backend en Modal Starter, Oracle Always Free o túnel Cloudflare (ver [`docs/despliegue.md`](docs/despliegue.md)) |
 | Control de versiones | Git + GitHub (ramas por integrante y Pull Requests) |
 
 ## 5. Arquitectura
@@ -76,9 +76,9 @@ Taller4-EPP-Detector/
 │   │   ├── main.py              # App FastAPI, CORS, manejadores de error
 │   │   ├── config.py            # Configuración por variables de entorno
 │   │   ├── api/routes/          # Routers (salud, EPP)
-│   │   ├── models/              # (Etapa 2) Estado del modelo
-│   │   ├── schemas/             # (Etapa 3) Modelos Pydantic
-│   │   └── services/            # (Etapa 2) Inferencia y cumplimiento
+│   │   ├── models/              # Carga única del modelo YOLO
+│   │   ├── schemas/             # Modelos Pydantic del contrato
+│   │   └── services/            # Inferencia, cumplimiento y estadísticas
 │   ├── scripts/download_model.py
 │   ├── tests/
 │   ├── requirements.txt
@@ -103,8 +103,10 @@ Taller4-EPP-Detector/
 │   ├── guia_lider.md
 │   ├── despliegue.md
 │   ├── plan_entrega.md
-│   └── ejemplos/
-├── render.yaml
+│   ├── ejemplos/
+│   └── evidencias/              # Inferencias reales (JSON + imágenes anotadas)
+├── render.yaml                  # frontend Django en Render Free
+├── modal_app.py                 # backend FastAPI en Modal (opcional)
 ├── requirements.txt             # conveniencia (backend + frontend)
 ├── .gitignore
 └── README.md
@@ -201,8 +203,8 @@ Abre <http://localhost:8001>.
 |---|---|---|---|
 | `GET` | `/health` | ✅ implementado | Estado del servicio y del modelo |
 | `GET` | `/health/ready` | ✅ implementado | Disponibilidad para inferencia |
-| `POST` | `/api/v1/epp/detect` | ⏳ Etapa 3 | Detecta EPP en una imagen |
-| `GET` | `/api/v1/epp/stats` | ⏳ Etapa 3 | Estadísticas de la sesión |
+| `POST` | `/api/v1/epp/detect` | ✅ implementado | Detecta EPP en una imagen |
+| `GET` | `/api/v1/epp/stats` | ✅ implementado | Estadísticas de la sesión |
 
 El contrato obligatorio (campos, tipos, errores y CORS) está en
 [`docs/contrato_api.md`](docs/contrato_api.md). Ejemplos en
@@ -254,19 +256,21 @@ python scripts\download_model.py
 ## 15. Enlaces
 
 - Repositorio: <https://github.com/AlejoMgz/Taller4-EPP-Detector>
-- Backend desplegado: **pendiente** (se actualizará al completar la Etapa 6).
-- Frontend desplegado: **pendiente** (se actualizará al completar la Etapa 6).
+- Backend desplegado: **pendiente**. Render Free (512 MB) no alcanza para PyTorch + YOLO; las alternativas evaluadas están en [`docs/despliegue.md`](docs/despliegue.md).
+- Frontend desplegado: **pendiente** de publicar; el commit 4 ya está en `feature/epp-frontend` y la integración local está verificada (ver [`docs/evidencias/integracion_frontend.md`](docs/evidencias/integracion_frontend.md)).
 
 ## 16. Evidencia de los cuatro commits reglamentarios
 
 | # | Mensaje | Responsable | Rama | Estado |
 |---|---|---|---|---|
 | 1 | `feat(setup): estructura base del proyecto django y fastapi con configuracion de despliegue` | Alejandro | `main` | ✅ |
-| 2 | `feat(ai-core): integracion de modelo preentrenado y logica de procesamiento de imagen` | Alejandro | `feature/epp-backend` | ⏳ |
-| 3 | `feat(api): implementacion de endpoints rest y documentacion detallada en swagger` | Alejandro | `feature/epp-backend` | ⏳ |
-| 4 | `feat(ui-cam): interfaz grafica en django con captura de camara web y consumo de api` | Farid | `feature/epp-frontend` | ⏳ |
+| 2 | `feat(ai-core): integracion de modelo preentrenado y logica de procesamiento de imagen` | Alejandro | `feature/epp-backend` | ✅ (push) |
+| 3 | `feat(api): implementacion de endpoints rest y documentacion detallada en swagger` | Alejandro | `feature/epp-backend` | ✅ (push) |
+| 4 | `feat(ui-cam): interfaz grafica en django con captura de camara web y consumo de api` | Farid | `feature/epp-frontend` | ✅ integrado (PR #1) |
 
 Los hashes se verifican con `git log --oneline --all` al cerrar la Etapa 6.
+El PR #1 integró el frontend en `feature/epp-backend`; después esa rama se
+fusionó a `main` con el PR del backend.
 
 ## 17. Documentación del proyecto
 
@@ -279,7 +283,8 @@ Los hashes se verifican con `git log --oneline --all` al cerrar la Etapa 6.
 | [`docs/guia_frontend.md`](docs/guia_frontend.md) | Guía de frontend y cámara |
 | [`docs/guia_backend.md`](docs/guia_backend.md) | Guía de backend, IA y API |
 | [`docs/guia_lider.md`](docs/guia_lider.md) | Guía del líder |
-| [`docs/despliegue.md`](docs/despliegue.md) | Render, variables y verificación |
+| [`docs/despliegue.md`](docs/despliegue.md) | Alternativas gratuitas, variables y verificación |
+| [`docs/evidencias/integracion_frontend.md`](docs/evidencias/integracion_frontend.md) | Prueba local del flujo cámara → API → UI |
 | [`docs/plan_entrega.md`](docs/plan_entrega.md) | Etapas, ramas y los cuatro commits |
 
 ## 18. Licencia y uso

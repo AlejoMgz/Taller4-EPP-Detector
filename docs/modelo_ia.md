@@ -161,8 +161,9 @@ resultado_04: person 1 non_compliant  helmet=0.687  vest=null   missing=['vest']
 Observaciones honestas:
 
 - La **primera inferencia** tarda varios segundos (calentamiento de PyTorch);
-  las siguientes bajan a **~0.28–0.45 s** en esta máquina. En Render el CPU es
-  más lento; por eso el frontend envía un frame cada 1.5 s como máximo.
+  las siguientes bajan a **~0.28–0.45 s** en esta máquina. En un host gratuito
+  el CPU puede ser más lento; por eso el frontend envía un frame cada 1.5 s como
+  máximo.
 - La **persona 7** de `entrada_03` tiene chaleco con confianza 0.477 (< 0.55),
   por eso queda en `uncertain` (amarillo). Es el comportamiento esperado.
 - En `entrada_01` el modelo marcó `No-Vest` (0.94) sobre la persona y detectó

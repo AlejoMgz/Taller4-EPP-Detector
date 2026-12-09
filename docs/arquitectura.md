@@ -106,7 +106,7 @@ revisión de PR, despliegue y exposición.
 | **YOLOv8 + Ultralytics** | Modelo preentrenado, sin entrenamiento propio, ejecutable en CPU. |
 | **Cambio de modelo** | El modelo de referencia no tiene clase `Vest`. Se usa `killuminati1/construction-ppe-yolov8`, que sí incluye `Vest`, `Worker`, `No-Vest` (ver `modelo_ia.md`). |
 | **Pesos dentro de la imagen Docker** | Se descargan en el build, no en cada petición. Evita latencia y dependencia de red en runtime. |
-| **Un solo worker** | Cada worker carga su propia copia del modelo (~1 GB RAM). En el plan gratuito de Render no cabe más de uno. |
+| **Un solo worker** | Cada worker carga su propia copia del modelo (~1 GB RAM). El backend necesita un host con al menos 1 GB; Render Free (512 MB) no sirve. |
 | **Inferencia en hilo aparte** | El endpoint es `async` y llama a `run_in_threadpool`; así el event loop sigue respondiendo `/health` y `/stats`. |
 | **Estadísticas en memoria** | Requisito del taller. Se documenta que se reinician con el servicio. |
 | **Sin base de datos ni login** | El alcance es un MVP académico; añadir usuarios no aporta al objetivo. |
@@ -129,9 +129,9 @@ revisión de PR, despliegue y exposición.
 | Workers | 1 |
 | RAM estimada del backend | ~0.8–1.2 GB con el modelo cargado |
 
-> **Importante para Render:** el plan *Free* ofrece 512 MB de RAM, insuficiente
-> para PyTorch + YOLO. Usa el plan *Starter* (2 GB) o superior. Ver
-> `despliegue.md`.
+> **Importante:** Render Free ofrece 512 MB de RAM, insuficiente para
+> PyTorch + YOLO. Para el backend usa Modal (2 GB), Oracle Always Free o un
+> túnel local; el frontend sí cabe en Render Free. Ver `despliegue.md`.
 
 ---
 

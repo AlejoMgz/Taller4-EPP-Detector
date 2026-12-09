@@ -41,7 +41,8 @@ Los mensajes son **exactos**: sin tildes, sin mayúsculas extra, sin punto final
 - [x] Commit 1 en `main`.
 - [x] Ramas `feature/epp-backend` y `feature/epp-frontend`.
 
-**Criterio de salida:** `pytest` (4 passed, 4 skipped) y `manage.py test` (2 OK).
+**Criterio de salida:** `pytest` y `manage.py test` en verde. Estado actual:
+**13 passed** en backend (0 skipped) y **2 OK** en frontend.
 
 ---
 
@@ -49,13 +50,13 @@ Los mensajes son **exactos**: sin tildes, sin mayúsculas extra, sin punto final
 
 **Entregables:**
 
-- [ ] `models/epp_detector.py` con carga única del modelo.
-- [ ] `services/image_processor.py` (validación, EXIF, RGB, resize).
-- [ ] `services/compliance.py` (asociación persona–EPP y veredicto).
-- [ ] `services/stats_store.py` (contadores en memoria).
-- [ ] `schemas/epp.py` (Pydantic v2).
-- [ ] Conexión en `lifespan`.
-- [ ] Commit 2.
+- [x] `models/epp_detector.py` con carga única del modelo.
+- [x] `services/image_processor.py` (validación, EXIF, RGB, resize).
+- [x] `services/compliance.py` (asociación persona–EPP y veredicto).
+- [x] `services/stats_store.py` (contadores en memoria).
+- [x] `schemas/epp.py` (Pydantic v2).
+- [x] Conexión en `lifespan`.
+- [x] Commit 2.
 
 **Criterio de salida:** el servicio carga el modelo y `predict()` devuelve
 detecciones coherentes sobre `docs/evidencias/entrada_*.jpg`.
@@ -66,13 +67,13 @@ detecciones coherentes sobre `docs/evidencias/entrada_*.jpg`.
 
 **Entregables:**
 
-- [ ] `api/routes/epp.py` con `/detect` y `/stats`.
-- [ ] Registro con prefijo `/api/v1`.
-- [ ] Inferencia en `run_in_threadpool`.
-- [ ] Errores `{detail: {code, message}}`.
-- [ ] Swagger con `summary`, `description`, ejemplos y errores.
-- [ ] `pytest` → 8 passed, 0 skipped.
-- [ ] Commit 3.
+- [x] `api/routes/epp.py` con `/detect` y `/stats`.
+- [x] Registro con prefijo `/api/v1`.
+- [x] Inferencia en `run_in_threadpool`.
+- [x] Errores `{detail: {code, message}}`.
+- [x] Swagger con `summary`, `description`, ejemplos y errores.
+- [x] `pytest` → 13 passed, 0 skipped.
+- [x] Commit 3.
 - [ ] Pull Request a `main`.
 
 **Criterio de salida:** `curl` con una imagen real devuelve el contrato completo.
@@ -83,20 +84,22 @@ detecciones coherentes sobre `docs/evidencias/entrada_*.jpg`.
 
 **Entregables de Farid:**
 
-- [ ] `static/js/app.js` con cámara, captura, fetch, canvas y estadísticas.
-- [ ] UI con Bootstrap: botones, tarjetas, alertas, panel.
-- [ ] Manejo de errores (permisos, red, timeout, `model_unavailable`).
-- [ ] Commit 4.
-- [ ] Pull Request a `main`.
+- [x] `static/js/app.js` con cámara, captura, fetch, canvas y estadísticas.
+- [x] UI con Bootstrap: botones, tarjetas, alertas, panel.
+- [x] Manejo de errores (permisos, red, timeout, `model_unavailable`).
+- [x] Commit 4.
+- [x] Pull Request integrado a `feature/epp-backend` y luego a `main`.
 
 **Entregables de Alejandro:**
 
-- [ ] PR backend revisado y fusionado.
-- [ ] PR frontend revisado y fusionado.
-- [ ] Tabla de hashes reales en `README.md`.
+- [x] PR backend revisado y fusionado.
+- [x] PR frontend revisado y fusionado.
+- [x] Tabla de commits actualizada en `README.md`.
 
 **Criterio de salida:** flujo completo en local: cámara → API → canvas con los
-tres colores y estadísticas.
+tres colores y estadísticas. Verificado con cámara simulada sobre las imágenes
+reales en [`evidencias/integracion_frontend.md`](evidencias/integracion_frontend.md);
+falta la prueba con cámara física.
 
 ---
 
@@ -104,8 +107,8 @@ tres colores y estadísticas.
 
 **Entregables:**
 
-- [ ] Backend en Render (Docker) con `/health` en verde.
-- [ ] Frontend en Render (Python) cargando y hablando con la API.
+- [ ] Backend en un host con ≥1 GB de RAM (Modal, Oracle o túnel) con `/health` en verde.
+- [ ] Frontend en Render Free (Python) cargando y hablando con la API.
 - [ ] Variables de entorno configuradas.
 - [ ] URLs reales en el README.
 - [ ] `docs/despliegue.md` actualizado con lo realmente ocurrido.
@@ -138,7 +141,7 @@ proyecto siguiendo el README.
 | 2 | IA: `epp_detector.py`, `image_processor.py`, `compliance.py`, `stats_store.py`, `schemas/epp.py`, `lifespan` + commit 2 | Maquetar HTML/CSS/Bootstrap (layout, panel, tarjetas, estados), preparar `app.js` sin llamar la IA aún |
 | 3 | API: `routes/epp.py`, `/detect`, `/stats`, Swagger, pruebas contrato en verde + commit 3 + PR | Consumir contrato con mocks, pulir UX, preparar manejo de errores |
 | 4 | Revisar PR frontend, fusionar, corregir integración | `app.js`: cámara, captura, fetch real, canvas, estadísticas, errores + commit 4 + PR |
-| 5 | Desplegar backend y frontend en Render, configurar envs y CORS | Probar la URL pública en navegador y móvil, reportar bugs de UI |
+| 5 | Desplegar backend (Modal/Oracle/túnel) y frontend (Render Free), configurar envs y CORS | Probar la URL pública en navegador y móvil, reportar bugs de UI |
 | 6 | README final, hashes, evidencias técnicas, despliegue | Capturas de UI, checklist de verificación, parte de exposición |
 
 Alejandro trabaja en `backend/`, `docs/`, `render.yaml` y despliegue. Farid
@@ -167,7 +170,7 @@ actualiza `docs/contrato_api.md` y se avisa al otro.
 | 4–5 | Etapa 3: endpoints + Swagger (Alejandro) |
 | 6–7 | Etapa 4: cámara y UI (Farid) · revisión (Alejandro) |
 | 8 | Fusiones y pruebas de integración |
-| 9 | Etapa 5: despliegue en Render |
+| 9 | Etapa 5: despliegue gratuito (Render Free para frontend + host para backend) |
 | 10 | Etapa 6: evidencias y sustentación |
 
 ---
