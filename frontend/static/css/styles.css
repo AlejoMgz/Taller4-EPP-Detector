@@ -1,6 +1,5 @@
 /* ---------------------------------------------------------------------------
-   Estilos base del frontend (Etapa 1).
-   Farid puede ampliarlos en la rama feature/epp-frontend.
+   Estilos del frontend - Verificador de EPP.
 --------------------------------------------------------------------------- */
 
 :root {
@@ -33,4 +32,91 @@ code {
 .badge.text-bg-warning {
   background-color: var(--epp-accent) !important;
   color: #1f2937 !important;
+}
+
+.video-stage {
+  position: relative;
+  width: 100%;
+  background: #0b1220;
+  border-radius: 0.9rem;
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  min-height: 320px;
+}
+
+.detection-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 320px;
+  background: #0b1220;
+}
+
+.canvas-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #cbd5e1;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(245, 158, 11, 0.08), transparent 35%),
+    linear-gradient(180deg, rgba(15, 23, 42, 0.25), rgba(15, 23, 42, 0.55));
+  pointer-events: none;
+  padding: 1rem;
+}
+
+.canvas-placeholder.hidden {
+  display: none;
+}
+
+.placeholder-icon {
+  font-size: 2rem;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  opacity: 0.9;
+}
+
+#status-card {
+  border-width: 1px;
+  border-style: solid;
+}
+
+#status-card.alert-success {
+  border-color: rgba(22, 163, 74, 0.35);
+}
+
+#status-card.alert-danger {
+  border-color: rgba(220, 38, 38, 0.35);
+}
+
+#status-card.alert-warning {
+  border-color: rgba(245, 158, 11, 0.45);
+}
+
+.table td,
+.table th {
+  vertical-align: middle;
+}
+
+.color-dot {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 999px;
+  margin-right: 0.4rem;
+  vertical-align: middle;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.color-dot.green { background: #16a34a; }
+.color-dot.red { background: #dc2626; }
+.color-dot.yellow { background: #f59e0b; }
+
+@media (max-width: 767.98px) {
+  .video-stage,
+  .detection-canvas {
+    min-height: 240px;
+  }
 }
