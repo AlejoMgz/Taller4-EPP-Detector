@@ -24,6 +24,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.api.routes import api_router
 from app.config import settings
+from app.models import EPPDetector
 
 logging.basicConfig(
     level=getattr(logging, settings.log_level.upper(), logging.INFO),
@@ -34,13 +35,10 @@ logger = logging.getLogger("epp")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-    """Ciclo de vida del servicio.
-
-    En la Etapa 2 aquí se carga el modelo UNA sola vez y se guarda en
-    ``app.state.epp_service``. En la Etapa 1 solo se registra el arranque.
-    """
+    """Carga el modelo una sola vez y prepara los contadores de la sesión."""
     app.state.started_at = time.monotonic()
-    app.state.epp_service = getattr(app.state, "epp_service", None)
+    app.state.epp_service = None
+
     logger.info(
         "Arrancando %s v%s (entorno=%s, modelo=%s)",
         settings.app_name,
@@ -48,12 +46,21 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         settings.environment,
         settings.model_repo_id,
     )
-    if not settings.model_file.is_file():
+
+    if settings.model_file.is_file():
+        try:
+            app.state.epp_service = EPPDetector(settings.model_file)
+        except Exception:
+            logger.exception(
+                "No se pudo cargar el modelo desde %s", settings.model_file
+            )
+    else:
         logger.warning(
             "No se encontró el archivo de pesos en %s. "
             "Ejecuta: python scripts/download_model.py",
             settings.model_file,
         )
+
     yield
     logger.info("Deteniendo %s", settings.app_name)
 
